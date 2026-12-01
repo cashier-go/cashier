@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -115,6 +116,12 @@ func verifyConfig(c *Config) error {
 	var err error
 	if c.SSH == nil {
 		err = multierror.Append(err, errors.New("missing ssh config section"))
+	} else {
+		if len(c.SSH.AdditionalPrincipals) > 0 {
+			if slices.Contains(c.SSH.AdditionalPrincipals, "") {
+				err = multierror.Append(err, errors.New("additional_principals cannot contain empty strings"))
+			}
+		}
 	}
 	if c.Auth == nil {
 		err = multierror.Append(err, errors.New("missing auth config section"))

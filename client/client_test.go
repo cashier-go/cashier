@@ -53,11 +53,12 @@ func TestLoadCert(t *testing.T) {
 	key := priv.(*rsa.PrivateKey)
 	pub, _ := ssh.NewPublicKey(&key.PublicKey)
 	c := &ssh.Certificate{
-		KeyId:       "test_key_12345",
-		Key:         pub,
-		CertType:    ssh.UserCert,
-		ValidBefore: ssh.CertTimeInfinity,
-		ValidAfter:  0,
+		KeyId:           "test_key_12345",
+		Key:             pub,
+		CertType:        ssh.UserCert,
+		ValidBefore:     ssh.CertTimeInfinity,
+		ValidAfter:      0,
+		ValidPrincipals: []string{"user"},
 	}
 	signer, err := ssh.NewSignerFromKey(key)
 	if err != nil {

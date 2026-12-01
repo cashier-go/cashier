@@ -69,6 +69,10 @@ func (a *application) sign(w http.ResponseWriter, r *http.Request) {
 	}
 
 	username := a.authprovider.Username(ctx, token)
+	if username == "" {
+		fail(w, http.StatusUnauthorized, errUnauthorized)
+		return
+	}
 	a.authprovider.Revoke(ctx, token) // We don't need this anymore.
 	cert, err := a.keysigner.SignUserKey(&req, username)
 	if err != nil {

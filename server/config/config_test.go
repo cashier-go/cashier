@@ -82,3 +82,12 @@ func TestInvalidShutdownDurations(t *testing.T) {
 	assert.ErrorContains(t, err, "invalid shutdown_timeout")
 	assert.ErrorContains(t, err, "invalid drain_delay")
 }
+
+func TestAdditionalPrincipalsEmptyString(t *testing.T) {
+	err := verifyConfig(&Config{
+		Auth:   &Auth{},
+		SSH:    &SSH{AdditionalPrincipals: []string{"", "ubuntu"}},
+		Server: &Server{},
+	})
+	assert.ErrorContains(t, err, "additional_principals cannot contain empty strings")
+}
