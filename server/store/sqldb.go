@@ -139,7 +139,7 @@ func (db *sqlStore) List(includeExpired bool) ([]*CertRecord, error) {
 			return nil, err
 		}
 	} else {
-		if err := db.listCurrent.Select(&recs, time.Now()); err != nil {
+		if err := db.listCurrent.Select(&recs, time.Now().UTC()); err != nil {
 			return nil, err
 		}
 	}

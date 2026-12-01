@@ -63,7 +63,7 @@ func (c *CertRecord) MarshalJSON() ([]byte, error) {
 }
 
 func parseTime(t uint64) time.Time {
-	return time.Unix(int64(t), 0)
+	return time.Unix(int64(t), 0).UTC()
 }
 
 // MakeRecord converts a Certificate to a CertRecord

@@ -19,7 +19,7 @@ import (
 
 func TestParseCertificate(t *testing.T) {
 	a := assert.New(t)
-	now := uint64(time.Now().Unix())
+	now := uint64(time.Now().UTC().Unix())
 	r, _ := rsa.GenerateKey(rand.Reader, 1024)
 	pub, _ := ssh.NewPublicKey(r.Public())
 	c := &ssh.Certificate{
@@ -70,8 +70,8 @@ func testStore(t *testing.T, db CertStorer) {
 
 	c, _, _, _, _ := ssh.ParseAuthorizedKey(testdata.Cert)
 	cert := c.(*ssh.Certificate)
-	cert.ValidBefore = uint64(time.Now().Add(1 * time.Hour).UTC().Unix())
-	cert.ValidAfter = uint64(time.Now().Add(-5 * time.Minute).UTC().Unix())
+	cert.ValidBefore = uint64(time.Now().UTC().Add(1 * time.Hour).UTC().Unix())
+	cert.ValidAfter = uint64(time.Now().UTC().Add(-5 * time.Minute).UTC().Unix())
 	rec := MakeRecord(cert)
 	if err = db.SetRecord(rec); err != nil {
 		t.Error(err)
